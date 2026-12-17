@@ -70,7 +70,7 @@ def main():
         currtime = ticks_ms()
         while 1:
             bot.p_move(30 - rightSens.read(), 70, 3)
-            if ticks_diff(ticks_ms(), currtime) > ms:
+            if ticks_diff(ticks_ms(), currtime) > 2000:
                 break
         bot.stop()
             
