@@ -47,8 +47,23 @@ def line_move_to_tower(dist, pwr, kp):
         if 5 < distance and distance < dist:
             break
     bot.stop()
-    
-    
+
+
+def line_move_to_object_or_time(error, pwr, kp, dist, prd):
+    currtime = ticks_ms()
+    while 1:
+        bot.p_move(error, pwr, kp)
+        distance = sonic.read()
+        if 5 < distance and distance < dist:
+            break
+        if leftSens.read() > 43 and rightSens.read() > 43:
+            break
+        if ticks_diff(ticks_ms(), currtime) > prd and prd > 0:
+            break
+    bot.stop()
+line_move_to_object_or_time(30 - rightSens.read(), 70, 2, 20, 5000)
+
+
 def around_the_tower():
     bot.move(0, 50, 2)
     ...
@@ -67,12 +82,7 @@ def unknown_start():
 def main():
     try:
         # Поместить сюда основной код движения
-        currtime = ticks_ms()
-        while 1:
-            bot.p_move(30 - rightSens.read(), 70, 3)
-            if ticks_diff(ticks_ms(), currtime) > 2000:
-                break
-        bot.stop()
+        line_move_to_object_or_time
             
         
     finally:
