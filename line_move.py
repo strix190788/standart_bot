@@ -1,4 +1,5 @@
-from utime import sleep
+from utime import *
+
 
 from AnalogSensor import AnalogSensor
 leftSens = AnalogSensor(28)
@@ -15,6 +16,13 @@ bot = MotorTrain_L9110 (7, 8, 5, 6)
 def line_move(pwr, kp):
     bot.p_move(leftSens.read() - rightSens.read(), pwr, kp)
 
+def line_move_time(pwr, kp, ms):
+    currtime = ticks_ms()
+    while 1:
+        line_move(pwr, kp)
+        if ticks_diff(ticks_ms(), currtime) > ms:
+            break
+    bot.stop()
 
 def line_move_to_cross(pwr, kp):
     while 1:
@@ -42,6 +50,7 @@ def line_move_to_tower(dist, pwr, kp):
     
     
 def around_the_tower():
+    bot.move(0, 50, 2)
     ...
     
     
@@ -58,7 +67,13 @@ def unknown_start():
 def main():
     try:
         # Поместить сюда основной код движения
-        
+        currtime = ticks_ms()
+        while 1:
+            bot.p_move(30 - rightSens.read(), 70, 3)
+            if ticks_diff(ticks_ms(), currtime) > ms:
+                break
+        bot.stop()
+            
         
     finally:
         bot.stop()
